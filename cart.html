@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Buat Pesanan</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+  if (!localStorage.getItem('importa_active_outlet')) {
+    window.location.href = 'outlets.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="cart-header">
+      <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+      <span class="cart-header-title">Buat Pesanan</span>
+    </header>
+
+    <!-- ===== Select all ===== -->
+    <div class="cart-select-all">
+      <label class="cart-check-label">
+        <input type="checkbox" class="cart-check" id="selectAllCheckbox" checked>
+        <span>Pilih Semua</span>
+      </label>
+      <a href="#" class="cart-remove-link" id="removeSelectedLink">Hapus</a>
+    </div>
+
+    <!-- ===== Outlet destination ===== -->
+    <div class="cart-store-row">
+      <label class="cart-check-label">
+        <input type="checkbox" class="cart-check" checked>
+        <span>Pesanan untuk <strong id="cartOutletName">Outlet</strong></span>
+      </label>
+      <i class="bi bi-info-circle-fill cart-info-icon"></i>
+    </div>
+
+    <!-- ===== Item 1 ===== -->
+    <div class="cart-item-group" data-name="Importa Kursi Kerja Ergonomis ErgoMax" data-price="1299000" data-image="images/remote/photo-1555041469-a586c61ea9bc-w200.jpg">
+      <div class="cart-item">
+        <input type="checkbox" class="cart-check cart-item-check" checked>
+        <img src="images/remote/photo-1555041469-a586c61ea9bc-w200.jpg" class="cart-item-img" alt="Importa Kursi Kerja Ergonomis ErgoMax">
+        <div class="cart-item-body">
+          <div class="cart-item-name">Importa Kursi Kerja Ergonomis ErgoMax</div>
+          <div class="cart-item-tags">
+            <span class="tag-stock">Stok Tersedia</span>
+          </div>
+        </div>
+      </div>
+      <div class="cart-item-actions">
+        <button type="button" class="cart-trash-btn" aria-label="Hapus item"><i class="bi bi-trash"></i></button>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn qty-minus" aria-label="Kurangi">&minus;</button>
+          <span class="qty-value">2</span>
+          <button type="button" class="qty-btn qty-plus" aria-label="Tambah">+</button>
+        </div>
+      </div>
+      <a href="#" class="cart-note-link">Tambah Catatan</a>
+      <hr class="cart-item-divider">
+    </div>
+
+    <!-- ===== Item 2 ===== -->
+    <div class="cart-item-group" data-name="Importa Lemari Arsip Metal 2 Pintu" data-price="2199000" data-image="images/remote/photo-1567538096630-e0c55bd6374c-w200.jpg">
+      <div class="cart-item">
+        <input type="checkbox" class="cart-check cart-item-check" checked>
+        <img src="images/remote/photo-1567538096630-e0c55bd6374c-w200.jpg" class="cart-item-img" alt="Importa Lemari Arsip Metal 2 Pintu">
+        <div class="cart-item-body">
+          <div class="cart-item-name">Importa Lemari Arsip Metal 2 Pintu</div>
+        </div>
+      </div>
+      <div class="cart-item-actions">
+        <button type="button" class="cart-trash-btn" aria-label="Hapus item"><i class="bi bi-trash"></i></button>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn qty-minus" aria-label="Kurangi">&minus;</button>
+          <span class="qty-value">1</span>
+          <button type="button" class="qty-btn qty-plus" aria-label="Tambah">+</button>
+        </div>
+      </div>
+      <a href="#" class="cart-note-link">Tambah Catatan</a>
+      <hr class="cart-item-divider">
+    </div>
+
+    <!-- ===== Item 3 ===== -->
+    <div class="cart-item-group" data-name="Importa Laci Kabinet Dorong 3 Susun" data-price="899000" data-image="images/remote/photo-1505693416388-ac5ce068fe85-w200.jpg">
+      <div class="cart-item">
+        <input type="checkbox" class="cart-check cart-item-check" checked>
+        <img src="images/remote/photo-1505693416388-ac5ce068fe85-w200.jpg" class="cart-item-img" alt="Importa Laci Kabinet Dorong 3 Susun">
+        <div class="cart-item-body">
+          <div class="cart-item-name">Importa Laci Kabinet Dorong 3 Susun</div>
+        </div>
+      </div>
+      <div class="cart-item-actions">
+        <button type="button" class="cart-trash-btn" aria-label="Hapus item"><i class="bi bi-trash"></i></button>
+        <div class="qty-stepper">
+          <button type="button" class="qty-btn qty-minus" aria-label="Kurangi">&minus;</button>
+          <span class="qty-value">1</span>
+          <button type="button" class="qty-btn qty-plus" aria-label="Tambah">+</button>
+        </div>
+      </div>
+      <a href="#" class="cart-note-link">Tambah Catatan</a>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom action bar ===== -->
+  <div class="cart-bottom-bar">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <span class="tiny text-muted">Total Pesanan</span>
+      <span class="fw-bold" id="cartTotalPrice">Rp0</span>
+    </div>
+    <button type="button" class="btn btn-navy w-100 py-2 fw-semibold" id="confirmOrderBtn">Ajukan Pesanan</button>
+  </div>
+
+  <!-- ===== Order confirmation bottom sheet ===== -->
+  <div class="cart-toast-overlay" id="orderConfirmOverlay"></div>
+  <div class="cart-toast-sheet" id="orderConfirmSheet">
+    <div class="cart-toast-handle" id="orderConfirmHandle">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="cart-toast-accent">
+      <h6 class="cart-toast-title">Pesanan Berhasil Diajukan</h6>
+      <div class="cart-toast-card">
+        <div class="cart-toast-product" id="orderConfirmSummary">Pesanan sedang menunggu konfirmasi</div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-navy w-100 py-2 fw-semibold cart-toast-btn" id="orderConfirmViewBtn">Lihat Status Pesanan</button>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlet-context.js?v=20260731-2118"></script>
+<script src="js/cart.js?v=20260731-2118"></script>
+<script src="js/cart-page.js?v=20260731-2118"></script>
+</body>
+</html>

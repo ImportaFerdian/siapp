@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Piutang Outlet</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Hero ===== -->
+    <div class="tagihan-hero">
+      <a href="home.html" class="tagihan-back"><i class="bi bi-arrow-left"></i></a>
+      <div class="tagihan-hero-label" id="tagihanHeroLabel">Total Piutang Outlet Binaan Saya</div>
+      <div class="tagihan-hero-amount" id="tagihanHeroAmount">Rp0</div>
+    </div>
+
+    <!-- ===== Outlet filter ===== -->
+    <div class="px-3 pt-2">
+      <select id="filterInvoiceOutlet" class="filter-chip filter-select w-100">
+        <option value="all">Semua Outlet</option>
+      </select>
+    </div>
+
+    <!-- ===== Tabs ===== -->
+    <div class="tagihan-tabs px-3 pt-2">
+      <div class="tagihan-tab-group">
+        <button type="button" class="tagihan-tab active" data-tab="belum">Belum Lunas</button>
+        <button type="button" class="tagihan-tab" data-tab="lunas">Lunas</button>
+      </div>
+    </div>
+
+    <!-- ===== Panel: Belum Lunas ===== -->
+    <div class="tagihan-panel" id="panelBelum">
+      <div class="tagihan-notice">
+        <i class="bi bi-megaphone-fill"></i>
+        <span>Invoice teratas merupakan invoice yang mendekati jatuh tempo</span>
+      </div>
+      <div class="px-3 pb-4" id="invoiceListBelum"></div>
+      <div id="invoiceEmptyBelum" class="text-center text-muted small py-4 d-none">Tidak ada tagihan belum lunas.</div>
+    </div>
+
+    <!-- ===== Panel: Lunas ===== -->
+    <div class="tagihan-panel d-none" id="panelLunas">
+      <div class="tagihan-notice">
+        <i class="bi bi-megaphone-fill"></i>
+        <span>Data yang tersedia pada invoice lunas hanya data invoice 3 bulan terakhir</span>
+      </div>
+      <div class="px-3 pb-4" id="invoiceListLunas"></div>
+      <div id="invoiceEmptyLunas" class="text-center text-muted small py-4 d-none">Tidak ada invoice lunas.</div>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/invoices-data.js?v=20260731-2118"></script>
+<script src="js/tagihan.js?v=20260801-real-ready"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Detail Outlet</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="outlets.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title" id="outletHeaderName">Detail Outlet</span>
+      </div>
+      <span id="outletHeaderStatus"></span>
+    </header>
+
+    <div class="px-2 pt-2 pb-4">
+
+      <!-- ===== Info card ===== -->
+      <div class="outlet-info-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="outlet-info-name" id="outletName">-</div>
+            <div class="tiny text-muted"><i class="bi bi-tag"></i> <span id="outletCategory">-</span></div>
+          </div>
+        </div>
+        <hr class="outlet-info-divider">
+        <div class="outlet-info-row"><i class="bi bi-person"></i> <span id="outletOwner">-</span></div>
+        <div class="outlet-info-row">
+          <i class="bi bi-telephone"></i> <span id="outletPhone">-</span>
+          <a id="outletWaLink" href="#" target="_blank" class="outlet-wa-link"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+        </div>
+        <div class="outlet-info-row"><i class="bi bi-geo-alt"></i> <span id="outletAddress">-</span></div>
+      </div>
+
+      <!-- ===== Quick actions ===== -->
+      <div class="outlet-action-grid">
+        <a href="#" id="btnBuatPesanan" class="outlet-action-btn">
+          <i class="bi bi-cart-plus"></i>
+          <span>Buat Pesanan</span>
+        </a>
+        <a href="#" id="btnCatatKunjungan" class="outlet-action-btn">
+          <i class="bi bi-geo-alt-fill"></i>
+          <span>Catat Kunjungan</span>
+        </a>
+        <a href="#" id="btnLihatTagihan" class="outlet-action-btn">
+          <i class="bi bi-receipt"></i>
+          <span>Tagihan</span>
+        </a>
+        <a href="#" id="btnRiwayatTransaksi" class="outlet-action-btn">
+          <i class="bi bi-clock-history"></i>
+          <span>Transaksi</span>
+        </a>
+      </div>
+
+      <!-- ===== Credit card ===== -->
+      <div class="credit-summary-card mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-1">
+          <span class="tiny fw-bold text-navy-dark">Kredit Outlet</span>
+          <a href="credit-info.html" class="tiny link-navy text-decoration-none"><i class="bi bi-info-circle"></i> Tentang Kredit</a>
+        </div>
+        <div class="credit-stat-row">
+          <span class="credit-stat-label">Limit Kredit</span>
+          <span class="credit-stat-value" id="creditLimit">Rp0</span>
+        </div>
+        <div class="credit-stat-row">
+          <span class="credit-stat-label">Kredit Terpakai</span>
+          <span class="credit-stat-value credit-value-used" id="creditUsed">Rp0</span>
+        </div>
+        <div class="credit-progress-track">
+          <div class="credit-progress-fill" id="creditFill" style="width:0%"></div>
+        </div>
+        <div class="tiny text-muted mt-1" id="creditPct">0% dari limit kredit terpakai</div>
+        <hr class="credit-divider">
+        <div class="credit-stat-row">
+          <span class="credit-stat-label fw-bold">Sisa Kredit</span>
+          <span class="credit-stat-value credit-value-remaining" id="creditRemaining">Rp0</span>
+        </div>
+        <div id="dueNotice" class="outlet-due-notice mt-2 d-none">
+          <i class="bi bi-exclamation-circle-fill"></i> <span id="dueNoticeText"></span>
+        </div>
+      </div>
+
+      <!-- ===== Riwayat kunjungan ===== -->
+      <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+        <h6 class="fw-bold mb-0">Riwayat Kunjungan</h6>
+        <a href="#" id="lihatSemuaKunjungan" class="tiny link-navy fw-semibold text-decoration-none">Lihat Semua</a>
+      </div>
+      <div id="outletVisitList"></div>
+      <div id="outletVisitEmpty" class="text-center text-muted small py-3 d-none">Belum ada riwayat kunjungan ke outlet ini.</div>
+
+      <!-- ===== Riwayat pesanan ===== -->
+      <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+        <h6 class="fw-bold mb-0">Riwayat Pesanan</h6>
+        <a href="order-list.html" class="tiny link-navy fw-semibold text-decoration-none">Lihat Semua</a>
+      </div>
+      <div id="outletOrderList"></div>
+      <div id="outletOrderEmpty" class="text-center text-muted small py-3 d-none">Belum ada pesanan dari outlet ini.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/visits-data.js?v=20260731-2118"></script>
+<script src="js/orders-data.js?v=20260731-2118"></script>
+<script src="js/outlet-detail.js?v=20260731-2118"></script>
+</body>
+</html>

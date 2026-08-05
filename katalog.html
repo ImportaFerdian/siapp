@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Dekorasi</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="top-bar px-2 pt-2 pb-2">
+      <div class="d-flex align-items-center justify-content-between">
+        <div class="d-flex align-items-center gap-2">
+          <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+          <span class="katalog-title" id="katalogTitle">Dekorasi</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <i class="bi bi-share icon-btn"></i>
+          <a href="cart.html" class="position-relative text-decoration-none">
+            <i class="bi bi-cart3 icon-btn"></i>
+            <span class="badge-dot">0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Outlet context banner ===== -->
+    <div class="px-3 pt-2" id="outletContextBanner"></div>
+
+    <!-- ===== Produk Pilihan Untukmu ===== -->
+    <section class="mt-2">
+      <h6 class="fw-bold px-3 mb-2">Produk Pilihan Untukmu</h6>
+      <div class="d-flex overflow-auto gap-2 px-3 pb-2 katalog-featured-row">
+        <div class="katalog-featured-card">
+          <img src="images/remote/photo-1583847268964-b28dc8f51f92-w250.jpg" alt="Importa Hiasan Dinding Kanvas Premium">
+          <div class="p-2">
+            <div class="katalog-name-2l">Importa Hiasan Dinding Kanvas Pr...</div>
+            <div class="price-new">Rp199.000</div>
+          </div>
+        </div>
+        <div class="katalog-featured-card">
+          <img src="images/remote/photo-1513694203232-719a280e022f-w250.jpg" alt="Importa Hiasan Dinding Multi Gingko">
+          <div class="p-2">
+            <div class="katalog-name-2l">Importa Hiasan Dinding Multi Gink...</div>
+            <div class="price-old">Rp1.499.000</div>
+            <div class="d-flex align-items-center gap-2">
+              <div class="price-new">Rp799.000</div>
+              <span class="discount-badge katalog-badge-inline">-46%</span>
+            </div>
+          </div>
+        </div>
+        <div class="katalog-featured-card">
+          <img src="images/remote/photo-1615873968403-89e068629265-w250.jpg" alt="Importa Hiasan Dinding Kanvas">
+          <div class="p-2">
+            <div class="katalog-name-2l">Importa Hiasan Dinding Kanva...</div>
+            <div class="price-new">Rp199.000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Search + result count + filters ===== -->
+    <div class="px-3 pt-2 pb-1">
+      <div class="search-box d-flex align-items-center mb-2">
+        <i class="bi bi-search text-muted ms-2"></i>
+        <input type="text" id="filterSearch" class="form-control border-0 shadow-none" placeholder="Cari produk...">
+      </div>
+      <div class="katalog-section-label mb-2">
+        Menampilkan <strong id="katalogCount" class="text-navy-dark">0 produk</strong>
+        dalam kategori <strong id="katalogCategoryLabel" class="text-navy-dark">Dekorasi</strong>
+      </div>
+      <div class="d-flex overflow-auto gap-2 katalog-filter-row pb-1">
+        <select id="filterCategory" class="filter-chip filter-select">
+          <option value="all">Semua Kategori</option>
+          <option value="Ruang Kerja">Ruang Kerja</option>
+          <option value="Ruang Belajar">Ruang Belajar</option>
+          <option value="Komersial">Komersial</option>
+          <option value="Dekorasi" selected>Dekorasi</option>
+          <option value="Ruang Tamu">Ruang Tamu</option>
+          <option value="Ruang Makan">Ruang Makan</option>
+          <option value="Ruang Tidur">Ruang Tidur</option>
+        </select>
+        <select id="filterSort" class="filter-chip filter-select">
+          <option value="relevance">Urutkan</option>
+          <option value="price-asc">Harga Terendah</option>
+          <option value="price-desc">Harga Tertinggi</option>
+          <option value="discount-desc">Diskon Terbesar</option>
+        </select>
+        <button type="button" id="filterDiscountOnly" class="filter-chip filter-toggle">Hanya Diskon</button>
+      </div>
+    </div>
+
+    <!-- ===== Product grid (rendered from js/products-data.js) ===== -->
+    <div class="px-3 pt-2 pb-4">
+      <div class="row g-3" id="katalogGrid"></div>
+      <div id="katalogEmpty" class="text-center text-muted small py-4 d-none">Tidak ada produk yang cocok dengan filter ini.</div>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">Home</div>
+    </a>
+    <a href="outlets.html" class="nav-item-btn">
+      <i class="bi bi-shop"></i>
+      <div class="tiny">Outlet</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-receipt"></i>
+      <div class="tiny">Pesanan</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn">
+      <i class="bi bi-person"></i>
+      <div class="tiny">Profile</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/outlet-context.js?v=20260731-2118"></script>
+<script src="js/cart.js?v=20260731-2118"></script>
+<script src="js/products-data.js?v=20260731-2118"></script>
+<script src="js/katalog.js?v=20260801-catalog-sync"></script>
+<script src="js/script.js?v=20260731-2118"></script>
+</body>
+</html>

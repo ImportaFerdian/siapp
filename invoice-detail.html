@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Detail Invoice</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="invoice-detail-header">
+      <a href="tagihan.html" class="invoice-detail-back"><i class="bi bi-chevron-left"></i></a>
+      <span class="invoice-detail-title">Detail Invoice</span>
+      <span class="invoice-detail-spacer"></span>
+    </header>
+
+    <div class="px-3 pb-5">
+
+      <!-- ===== Invoice number card ===== -->
+      <div class="invoice-detail-card invoice-number-card">
+        <div class="invoice-number" id="invoiceNumber">PSI101-202511-1047</div>
+        <div class="invoice-date-row">Tanggal Invoice&nbsp;&nbsp;:&nbsp;&nbsp;<strong id="invoiceDate">28-11-2025</strong></div>
+        <div class="invoice-date-row">Outlet&nbsp;&nbsp;:&nbsp;&nbsp;<strong id="invoiceOutlet">-</strong></div>
+      </div>
+
+      <!-- ===== Nominal + rincian card ===== -->
+      <div class="invoice-detail-card">
+        <div class="invoice-icon-circle"><i class="bi bi-receipt"></i></div>
+        <div class="text-center">
+          <div class="invoice-label">Nominal Tagihan</div>
+          <div class="invoice-nominal" id="invoiceNominal">Rp5.188.800</div>
+          <div class="invoice-due" id="invoiceDue">Jatuh Tempo&nbsp;&nbsp;:&nbsp;&nbsp;12-01-2026</div>
+        </div>
+
+        <div class="invoice-rincian-title">Rincian Invoice</div>
+        <div class="invoice-rincian-row">
+          <div class="invoice-rincian-left">
+            <div>21320000420020</div>
+            <div class="text-muted">SC-04 MS</div>
+            <div class="text-muted">4 Set</div>
+          </div>
+          <div class="invoice-rincian-right">
+            <div>
+              <span class="invoice-price">Rp2.300.000</span>
+              <span class="invoice-price">Rp5.188.800</span>
+            </div>
+            <div class="text-muted">Disc(40%+6%)</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom bar ===== -->
+  <div class="invoice-detail-footer">
+    <div class="invoice-total-row">Total (Termasuk PPN)&nbsp;:&nbsp;<strong id="invoiceTotal">Rp5.188.800</strong></div>
+    <button type="button" class="btn-invoice-download">Download Invoice</button>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/invoices-data.js?v=20260731-2118"></script>
+<script src="js/invoice-detail.js?v=20260801-real-ready"></script>
+</body>
+</html>

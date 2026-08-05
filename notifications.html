@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Notifikasi</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Notifikasi</span>
+      </div>
+      <span></span>
+    </header>
+
+    <!-- ===== Category tabs ===== -->
+    <div class="tagihan-tabs px-3 pt-3">
+      <div class="tagihan-tab-group notif-tab-group">
+        <button type="button" class="tagihan-tab active" data-notif-filter="all">Semua</button>
+        <button type="button" class="tagihan-tab" data-notif-filter="promo">Broadcast Kantor</button>
+        <button type="button" class="tagihan-tab" data-notif-filter="transaksi">Pesanan &amp; Tagihan</button>
+        <button type="button" class="tagihan-tab" data-notif-filter="sales">Kunjungan</button>
+      </div>
+    </div>
+
+    <div class="px-3 pb-4">
+
+      <!-- ===== Kunjungan ===== -->
+      <div class="notif-item" data-notif-type="sales">
+        <div class="notif-icon notif-icon-sales"><i class="bi bi-person-badge"></i></div>
+        <div class="notif-body">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div class="notif-title">Reminder Kunjungan Outlet</div>
+            <span class="notif-badge notif-badge-scheduled">Terjadwal</span>
+          </div>
+          <div class="notif-desc">Anda punya jadwal kunjungan ke <strong>UD Sumber Rezeki Furnitur</strong> pada <strong>2 Agustus 2026, 10:00</strong>. Jangan lupa catat hasil kunjungan setelahnya.</div>
+          <div class="tiny text-muted mt-1">31 Jul 2026 &middot; 08:15</div>
+        </div>
+      </div>
+
+      <!-- ===== Broadcast Kantor ===== -->
+      <div class="notif-item" data-notif-type="promo">
+        <div class="notif-icon notif-icon-promo"><i class="bi bi-lightning-charge-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Promo WOW Diskon Kilat Dimulai!</div>
+          <div class="notif-desc">Hemat hingga 70% untuk ratusan produk pilihan hari ini — tawarkan ke outlet binaan Anda sebelum promo berakhir.</div>
+          <div class="tiny text-muted mt-1">30 Jul 2026 &middot; 07:00</div>
+        </div>
+      </div>
+
+      <!-- ===== Tagihan ===== -->
+      <div class="notif-item" data-notif-type="transaksi">
+        <div class="notif-icon notif-icon-transaksi"><i class="bi bi-exclamation-circle-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Tagihan Outlet Mendekati Jatuh Tempo</div>
+          <div class="notif-desc">Invoice PSI101-202511-6032 milik Toko Berkah Rumah Tangga (Rp21.400.000) jatuh tempo 2 Agustus 2026. Segera follow up.</div>
+          <div class="tiny text-muted mt-1">30 Jul 2026 &middot; 08:00</div>
+        </div>
+      </div>
+
+      <!-- ===== Kunjungan (selesai) ===== -->
+      <div class="notif-item" data-notif-type="sales">
+        <div class="notif-icon notif-icon-sales"><i class="bi bi-person-badge"></i></div>
+        <div class="notif-body">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div class="notif-title">Kunjungan Tercatat</div>
+            <span class="notif-badge notif-badge-done">Selesai</span>
+          </div>
+          <div class="notif-desc">Kunjungan Anda ke Toko Berkah Rumah Tangga pada 29 Juli 2026 telah tersimpan di riwayat kunjungan.</div>
+          <div class="tiny text-muted mt-1">29 Jul 2026 &middot; 15:20</div>
+        </div>
+      </div>
+
+      <!-- ===== Approval Pesanan ===== -->
+      <div class="notif-item" data-notif-type="transaksi">
+        <div class="notif-icon notif-icon-transaksi"><i class="bi bi-x-circle-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Pesanan Ditolak Kantor</div>
+          <div class="notif-desc">Pesanan PO-20260710-02 untuk Toko Berkah Rumah Tangga ditolak karena melebihi limit kredit outlet. Koordinasikan pelunasan tagihan terlebih dahulu.</div>
+          <div class="tiny text-muted mt-1">10 Jul 2026 &middot; 16:40</div>
+        </div>
+      </div>
+
+      <!-- ===== Approval Pesanan ===== -->
+      <div class="notif-item" data-notif-type="transaksi">
+        <div class="notif-icon notif-icon-transaksi"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Pesanan Disetujui</div>
+          <div class="notif-desc">Pesanan PO-20260607-01 untuk Toko Jaya Furnitur telah disetujui kantor dan siap diproses ke tahap pengiriman.</div>
+          <div class="tiny text-muted mt-1">7 Jun 2026 &middot; 10:05</div>
+        </div>
+      </div>
+
+      <!-- ===== Broadcast Kantor ===== -->
+      <div class="notif-item" data-notif-type="promo">
+        <div class="notif-icon notif-icon-promo"><i class="bi bi-gift-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Cashback Member hingga 15%</div>
+          <div class="notif-desc">Sampaikan ke outlet binaan Anda: cashback berlaku untuk setiap transaksi pembelian bulan ini.</div>
+          <div class="tiny text-muted mt-1">10 Jul 2026 &middot; 09:00</div>
+        </div>
+      </div>
+
+      <!-- ===== Kunjungan (reminder follow up) ===== -->
+      <div class="notif-item" data-notif-type="sales">
+        <div class="notif-icon notif-icon-sales"><i class="bi bi-person-badge"></i></div>
+        <div class="notif-body">
+          <div class="d-flex justify-content-between align-items-start gap-2">
+            <div class="notif-title">Outlet Belum Dikunjungi 30+ Hari</div>
+            <span class="notif-badge notif-badge-scheduled">Perlu Tindak Lanjut</span>
+          </div>
+          <div class="notif-desc">Toko Furnitur Makmur Jaya belum dikunjungi sejak 14 Mei 2026. Jadwalkan kunjungan follow up.</div>
+          <div class="tiny text-muted mt-1">5 Jul 2026 &middot; 13:20</div>
+        </div>
+      </div>
+
+      <div id="notifEmpty" class="text-center text-muted small py-4 d-none">Tidak ada notifikasi pada kategori ini.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/notifications.js?v=20260801-real-ready"></script>
+</body>
+</html>

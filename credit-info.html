@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Tentang Kredit Outlet</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="#" onclick="history.back(); return false;" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Tentang Kredit Outlet</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-2 pt-3 pb-4">
+
+      <!-- ===== Explanation ===== -->
+      <h6 class="fw-bold mt-2 mb-2">Bagaimana Kredit Outlet Bekerja</h6>
+      <p class="credit-desc">
+        Setiap outlet/toko mitra IMPORTA memiliki limit kredit yang bisa dipakai untuk memesan barang tanpa membayar di muka. Sisa kredit outlet bisa Anda cek langsung di halaman Detail Outlet masing-masing.
+      </p>
+      <ul class="credit-terms-list">
+        <li>Limit kredit ditinjau ulang setiap periode tagihan berdasarkan riwayat transaksi outlet.</li>
+        <li>Kredit yang terpakai akan tertagih melalui invoice bulanan dan harus dilunasi sebelum tanggal jatuh tempo.</li>
+        <li>Keterlambatan pembayaran dapat memengaruhi limit kredit outlet pada periode berikutnya — pantau outlet dengan tagihan jatuh tempo di menu Piutang.</li>
+        <li>Sisa kredit outlet otomatis bertambah kembali setelah tagihan terkait dinyatakan lunas.</li>
+        <li>Jika outlet sudah mendekati limit kredit, sampaikan ke outlet untuk melunasi tagihan terlebih dahulu sebelum pesanan baru bisa disetujui kantor.</li>
+      </ul>
+
+      <a href="outlets.html" class="btn btn-navy w-100 py-2 fw-semibold mt-3">Lihat Outlet Saya</a>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+</body>
+</html>

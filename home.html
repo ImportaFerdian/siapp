@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Dashboard</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll" id="phoneScroll">
+
+    <!-- ===== Top bar ===== -->
+    <header class="top-bar px-3 pt-3 pb-2">
+      <div class="d-flex align-items-center justify-content-between">
+        <div>
+          <div class="tiny text-muted" id="greetingTime">Selamat Datang</div>
+          <div class="fw-bold" id="greetingName">Sales IMPORTA</div>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <a href="notifications.html" class="position-relative text-decoration-none">
+            <i class="bi bi-bell icon-btn"></i>
+            <span class="badge-dot" id="notifBadge">0</span>
+          </a>
+          <a href="profile.html" class="text-decoration-none">
+            <div class="avatar-circle avatar-circle-sm" id="homeAvatarInitial">S</div>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <div class="px-3 pt-3">
+
+      <!-- ===== Target & pencapaian ===== -->
+      <div class="kpi-target-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div>
+            <div class="tiny opacity-75">Target Penjualan Bulan Ini</div>
+            <div class="kpi-target-amount" id="kpiRealisasi">Rp0</div>
+            <div class="tiny opacity-75">dari target <span id="kpiTarget">Rp0</span></div>
+          </div>
+          <div class="kpi-target-pct" id="kpiPct">0%</div>
+        </div>
+        <div class="kpi-progress-track mt-2">
+          <div class="kpi-progress-fill" id="kpiFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- ===== Stat tiles ===== -->
+      <div class="row g-2 mt-1">
+        <div class="col-4">
+          <div class="stat-tile">
+            <div class="stat-tile-value" id="statOutletAktif">0</div>
+            <div class="stat-tile-label">Outlet Aktif</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-tile">
+            <div class="stat-tile-value stat-tile-warn" id="statApproval">0</div>
+            <div class="stat-tile-label">Menunggu Approval</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-tile">
+            <div class="stat-tile-value stat-tile-danger" id="statPiutang">0</div>
+            <div class="stat-tile-label">Outlet Nunggak</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RO / AO / EC Monitoring ===== -->
+      <h6 class="fw-bold mt-4 mb-2">Monitoring RO / AO / EC</h6>
+      <div class="row g-2" id="roAoEcGrid">
+        <div class="col-4">
+          <div class="stat-tile">
+            <div class="stat-tile-value" id="metricRo">0</div>
+            <div class="stat-tile-label">RO</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-tile">
+            <div class="stat-tile-value" id="metricAoDaily">0</div>
+            <div class="stat-tile-label">AO Hari Ini</div>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="stat-tile">
+            <div class="stat-tile-value" id="metricEcDaily">0</div>
+            <div class="stat-tile-label">EC Hari Ini</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-tile">
+            <div class="stat-tile-value" id="metricAoMonthly">0</div>
+            <div class="stat-tile-label">AO Bulan Ini</div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="stat-tile">
+            <div class="stat-tile-value stat-tile-warn" id="metricGapAoRo">0</div>
+            <div class="stat-tile-label">Gap AO ke RO</div>
+          </div>
+        </div>
+      </div>
+      <div class="notif-preview-card mt-2" id="metricRoAoEcStatus">
+        <div class="notif-preview-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="flex-grow-1">
+          <div class="tiny fw-semibold">Target AO = RO</div>
+          <div class="tiny text-muted" id="metricRoAoEcText">Menunggu data monitoring.</div>
+        </div>
+      </div>
+
+      <!-- ===== Quick actions ===== -->
+      <h6 class="fw-bold mt-4 mb-2">Menu Cepat</h6>
+      <div class="quick-action-grid">
+        <a href="outlets.html" class="quick-action-item">
+          <div class="quick-action-icon"><i class="bi bi-shop"></i></div>
+          <div class="tiny">Outlet Saya</div>
+        </a>
+        <a href="katalog.html" class="quick-action-item">
+          <div class="quick-action-icon"><i class="bi bi-grid"></i></div>
+          <div class="tiny">Katalog</div>
+        </a>
+        <a href="kunjungan.html" class="quick-action-item">
+          <div class="quick-action-icon"><i class="bi bi-geo-alt"></i></div>
+          <div class="tiny">Kunjungan</div>
+        </a>
+        <a href="order-list.html" class="quick-action-item">
+          <div class="quick-action-icon"><i class="bi bi-clipboard-check"></i></div>
+          <div class="tiny">Approval</div>
+        </a>
+        <a href="tagihan.html" class="quick-action-item">
+          <div class="quick-action-icon"><i class="bi bi-receipt"></i></div>
+          <div class="tiny">Piutang</div>
+        </a>
+        <a href="transaction-history.html" class="quick-action-item">
+          <div class="quick-action-icon"><i class="bi bi-clock-history"></i></div>
+          <div class="tiny">Transaksi</div>
+        </a>
+      </div>
+
+      <!-- ===== Notifikasi terbaru ===== -->
+      <div class="d-flex justify-content-between align-items-center mt-4 mb-2">
+        <h6 class="fw-bold mb-0">Info Terbaru</h6>
+        <a href="notifications.html" class="tiny link-navy fw-semibold text-decoration-none">Lihat Semua</a>
+      </div>
+      <div class="notif-preview-card">
+        <div class="notif-preview-icon"><i class="bi bi-megaphone-fill"></i></div>
+        <div class="flex-grow-1">
+          <div class="tiny fw-semibold">Broadcast Kantor</div>
+          <div class="tiny text-muted">Promo WOW Diskon Kilat berlaku hingga 31 Agustus 2026 — tawarkan ke outlet binaan Anda.</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== Outlet perlu ditindaklanjuti ===== -->
+    <section class="mt-4 px-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="fw-bold mb-0">Perlu Ditindaklanjuti</h6>
+        <a href="outlets.html" class="tiny link-navy fw-semibold text-decoration-none">Lihat Semua Outlet</a>
+      </div>
+      <div id="followUpOutletList"></div>
+    </section>
+
+    <!-- ===== Produk unggulan (referensi untuk sales) ===== -->
+    <section class="mt-4 px-3 pb-5">
+      <h6 class="fw-bold mb-2">Produk Unggulan Bulan Ini</h6>
+      <div class="row g-2" id="featuredProductGrid"></div>
+      <a href="katalog.html" class="btn btn-outline-navy w-100 mt-3 btn-sm">Lihat Semua Katalog Produk</a>
+    </section>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn active">
+      <i class="bi bi-house-fill"></i>
+      <div class="tiny">Home</div>
+    </a>
+    <a href="outlets.html" class="nav-item-btn">
+      <i class="bi bi-shop"></i>
+      <div class="tiny">Outlet</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-receipt"></i>
+      <div class="tiny">Pesanan</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn">
+      <i class="bi bi-person"></i>
+      <div class="tiny">Profile</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/orders-data.js?v=20260731-2118"></script>
+<script src="js/products-data.js?v=20260731-2118"></script>
+<script src="js/home.js?v=20260801-catalog-sync"></script>
+</body>
+</html>

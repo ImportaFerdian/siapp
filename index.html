@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Masuk</title>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll auth-scroll">
+    <div class="auth-wrap">
+
+      <div class="auth-logo">
+        <img src="images/importa-group.png" alt="Importa Group" class="auth-brand-logo">
+        <div class="tiny text-muted mt-2">SIAPP &middot; Sales App Furnitur Besi Nomor 1 di Indonesia</div>
+      </div>
+
+      <img src="images/remote/photo-1553413077-190dd305871c-w600.jpg"
+           class="auth-hero-img" alt="Gudang furnitur IMPORTA">
+
+      <div class="auth-title">Login Sales IMPORTA</div>
+      <div class="auth-subtitle">Aplikasi internal untuk mengelola outlet, pesanan, kunjungan, dan tagihan Anda</div>
+
+      <form id="loginForm" novalidate>
+        <div class="mb-3">
+          <label class="form-label-sm" for="loginEmail">Email / ID Sales</label>
+          <input type="text" class="form-control-auth" id="loginEmail" placeholder="nama@importa.co.id" autocomplete="username">
+          <div class="error-text" id="loginEmailError">Kolom ini wajib diisi</div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label-sm" for="loginPassword">Password</label>
+          <div class="input-group-pass">
+            <input type="password" class="form-control-auth" id="loginPassword" placeholder="Masukkan password" autocomplete="current-password">
+            <button type="button" class="toggle-eye" data-target="loginPassword" aria-label="Tampilkan password">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          <div class="error-text" id="loginPasswordError">Password wajib diisi</div>
+        </div>
+
+        <div class="text-end mb-3">
+          <a href="forgot-password.html" class="tiny link-navy fw-semibold text-decoration-none">Lupa Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-navy w-100 py-2 fw-semibold">Masuk</button>
+      </form>
+
+      <!-- Social login: disabled for now, keep markup for later re-enable
+      <div class="divider-or">atau masuk dengan</div>
+
+      <button type="button" class="social-btn mb-2"><i class="bi bi-google"></i> Google</button>
+      <button type="button" class="social-btn"><i class="bi bi-facebook"></i> Facebook</button>
+      -->
+
+      <div class="auth-footer-text">
+        Akun sales dikelola oleh admin AMIAPS. Hubungi admin/IT Support jika belum memiliki akun.
+      </div>
+
+      <div class="auth-integration-badge"><i class="bi bi-diagram-3"></i> SIAPP terhubung dengan AMIAPS</div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/auth.js?v=20260731-2118"></script>
+</body>
+</html>

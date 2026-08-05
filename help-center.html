@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Pusat Bantuan</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Pusat Bantuan</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3 pb-4">
+
+      <div class="search-box d-flex align-items-center mb-3">
+        <i class="bi bi-search text-muted ms-2"></i>
+        <input type="text" class="form-control border-0 shadow-none" placeholder="Cari bantuan...">
+      </div>
+
+      <h6 class="fw-bold mb-2">Pertanyaan Umum</h6>
+      <div class="accordion" id="faqAccordion">
+
+        <div class="accordion-item help-accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed help-accordion-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+              Bagaimana cara membuat pesanan untuk outlet?
+            </button>
+          </h2>
+          <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body help-accordion-body">Buka menu Outlet, pilih outlet tujuan, lalu tekan "Buat Pesanan". Pilih produk di Katalog, atur jumlah, lalu tekan "Ajukan Pesanan" di halaman Pesanan untuk mengirim ke kantor untuk konfirmasi/approval.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item help-accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed help-accordion-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+              Bagaimana cara cek tagihan/invoice outlet?
+            </button>
+          </h2>
+          <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body help-accordion-body">Buka menu Piutang dari Home, atau tekan "Tagihan" di halaman Detail Outlet. Pilih invoice untuk melihat rincian, lalu tekan "Download Invoice" jika outlet memerlukan salinannya.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item help-accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed help-accordion-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+              Apa itu Limit Kredit Outlet?
+            </button>
+          </h2>
+          <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body help-accordion-body">Limit Kredit adalah batas pembelian kredit yang dimiliki setiap outlet tanpa perlu membayar di muka. Pantau sisa kredit outlet di halaman Detail Outlet sebelum membuat pesanan baru.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item help-accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed help-accordion-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+              Bagaimana kebijakan pengembalian barang (retur)?
+            </button>
+          </h2>
+          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body help-accordion-body">Retur dapat diajukan maksimal 7 hari setelah barang diterima outlet, dengan kondisi produk masih lengkap dan tidak digunakan. Hubungi Pusat Bantuan untuk memulai proses retur.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item help-accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed help-accordion-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+              Bagaimana cara mencatat kunjungan ke outlet?
+            </button>
+          </h2>
+          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body help-accordion-body">Buka menu Kunjungan, pilih outlet dan tujuan kunjungan, isi catatan hasil kunjungan, lalu tekan "Simpan Kunjungan". Riwayat kunjungan akan tersimpan di profil outlet tersebut.</div>
+          </div>
+        </div>
+
+        <div class="accordion-item help-accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed help-accordion-btn" type="button" data-bs-toggle="collapse" data-bs-target="#faq6">
+              Bagaimana cara melacak status pesanan?
+            </button>
+          </h2>
+          <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+            <div class="accordion-body help-accordion-body">Buka menu Pesanan untuk melihat status semua pesanan yang Anda ajukan, mulai dari Menunggu Konfirmasi, Menunggu Approval, Ditolak, hingga Disetujui.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <h6 class="fw-bold mt-4 mb-2">Hubungi Kami</h6>
+      <div class="menu-card">
+        <a href="#" class="menu-item">
+          <i class="bi bi-whatsapp menu-icon"></i>
+          <span class="menu-label">WhatsApp</span>
+          <span class="tiny text-muted">0812-3456-7890</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="bi bi-envelope menu-icon"></i>
+          <span class="menu-label">Email</span>
+          <span class="tiny text-muted">cs@importa.co.id</span>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="bi bi-telephone menu-icon"></i>
+          <span class="menu-label">Telepon</span>
+          <span class="tiny text-muted">1500-770</span>
+        </a>
+      </div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+</body>
+</html>

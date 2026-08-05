@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Outlet Saya</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="top-bar px-2 pt-2 pb-2">
+      <div class="d-flex align-items-center gap-2">
+        <div class="search-box flex-grow-1 d-flex align-items-center">
+          <i class="bi bi-search text-muted ms-2"></i>
+          <input type="text" id="outletSearch" class="form-control border-0 shadow-none" placeholder="Cari nama outlet atau kota">
+        </div>
+        <a href="kunjungan.html" class="text-decoration-none">
+          <i class="bi bi-geo-alt icon-btn"></i>
+        </a>
+      </div>
+    </header>
+
+    <div class="px-2 pt-2">
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h6 class="fw-bold mb-0">Outlet Binaan Saya</h6>
+        <span class="tiny text-muted" id="outletCount">0 outlet</span>
+      </div>
+
+      <!-- ===== Filters ===== -->
+      <div class="d-flex overflow-auto gap-2 pb-2 katalog-filter-row">
+        <select id="filterStatus" class="filter-chip filter-select">
+          <option value="all">Semua Status</option>
+          <option value="aktif">Aktif</option>
+          <option value="nonaktif">Nonaktif</option>
+        </select>
+        <select id="filterCategory" class="filter-chip filter-select">
+          <option value="all">Semua Tipe</option>
+          <option value="Retail">Retail</option>
+          <option value="Grosir">Grosir</option>
+          <option value="Proyek">Proyek</option>
+        </select>
+        <button type="button" id="filterDueOnly" class="filter-chip filter-toggle">Ada Tagihan</button>
+      </div>
+    </div>
+
+    <div class="px-2 pb-4" id="outletList"></div>
+    <div id="outletEmpty" class="text-center text-muted small py-4 d-none">Tidak ada outlet yang cocok dengan filter ini.</div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">Home</div>
+    </a>
+    <a href="outlets.html" class="nav-item-btn active">
+      <i class="bi bi-shop"></i>
+      <div class="tiny">Outlet</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-receipt"></i>
+      <div class="tiny">Pesanan</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn">
+      <i class="bi bi-person"></i>
+      <div class="tiny">Profile</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/outlets.js?v=20260731-2118"></script>
+</body>
+</html>

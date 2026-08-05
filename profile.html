@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Akun Saya</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll" id="profileScroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <span class="page-title">Akun Saya</span>
+    </header>
+
+    <div class="px-2 pt-3">
+
+      <!-- ===== Profile card ===== -->
+      <div class="profile-card">
+        <div class="avatar-circle" id="avatarInitial">U</div>
+        <div class="flex-grow-1">
+          <div class="profile-name" id="profileName">Sales IMPORTA</div>
+          <div class="profile-email" id="profileEmail">user@email.com</div>
+          <div class="profile-meta mt-1"><i class="bi bi-badge-tm"></i> ID Sales: <span id="profileSalesId">SLS-00123</span> &middot; <span id="profileWilayah">Jabodetabek</span></div>
+          <a href="account-settings.html" class="profile-edit-link"><i class="bi bi-pencil-fill"></i> Lihat &amp; Edit Profil</a>
+        </div>
+      </div>
+
+      <!-- ===== Order status quick access ===== -->
+      <div class="menu-group-title mt-3">Pesanan Saya</div>
+      <div class="order-status-row">
+        <a href="order-list.html?status=menunggu_konfirmasi" class="order-status-item">
+          <i class="bi bi-hourglass-split"></i>
+          <span class="badge-count" id="countKonfirmasi">0</span>
+          <div class="label">Menunggu Konfirmasi</div>
+        </a>
+        <a href="order-list.html?status=menunggu_approval" class="order-status-item">
+          <i class="bi bi-clipboard-check"></i>
+          <span class="badge-count" id="countApproval">0</span>
+          <div class="label">Menunggu Approval</div>
+        </a>
+        <a href="order-list.html?status=ditolak" class="order-status-item">
+          <i class="bi bi-x-circle"></i>
+          <div class="label">Ditolak</div>
+        </a>
+        <a href="order-list.html?status=disetujui" class="order-status-item">
+          <i class="bi bi-check-circle"></i>
+          <div class="label">Disetujui</div>
+        </a>
+        <a href="order-list.html" class="order-status-item">
+          <i class="bi bi-receipt-cutoff"></i>
+          <div class="label">Semua Pesanan</div>
+        </a>
+      </div>
+
+      <!-- ===== Kinerja menu ===== -->
+      <div class="menu-group-title">Kinerja &amp; Wilayah Kerja</div>
+      <div class="menu-card">
+        <a href="home.html" class="menu-item">
+          <i class="bi bi-graph-up-arrow menu-icon"></i>
+          <span class="menu-label">Target &amp; Pencapaian</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="outlets.html" class="menu-item">
+          <i class="bi bi-shop menu-icon"></i>
+          <span class="menu-label">Outlet Binaan Saya</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="kunjungan.html" class="menu-item">
+          <i class="bi bi-geo-alt menu-icon"></i>
+          <span class="menu-label">Riwayat Kunjungan</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <!-- ===== Lainnya menu ===== -->
+      <div class="menu-group-title">Lainnya</div>
+      <div class="menu-card">
+        <a href="notifications.html" class="menu-item">
+          <i class="bi bi-bell menu-icon"></i>
+          <span class="menu-label">Notifikasi</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="account-settings.html" class="menu-item">
+          <i class="bi bi-gear menu-icon"></i>
+          <span class="menu-label">Pengaturan Akun</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="help-center.html" class="menu-item">
+          <i class="bi bi-question-circle menu-icon"></i>
+          <span class="menu-label">Pusat Bantuan</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="about.html" class="menu-item">
+          <i class="bi bi-info-circle menu-icon"></i>
+          <span class="menu-label">Tentang IMPORTA Sales</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="terms.html" class="menu-item">
+          <i class="bi bi-shield-check menu-icon"></i>
+          <span class="menu-label">Syarat &amp; Ketentuan</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="privacy-policy.html" class="menu-item">
+          <i class="bi bi-lock menu-icon"></i>
+          <span class="menu-label">Kebijakan Privasi</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <!-- ===== Logout ===== -->
+      <button type="button" class="btn btn-logout w-100 mt-3 py-2" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> Keluar
+      </button>
+
+      <div class="app-version pb-4">IMPORTA Sales App v1.0.0 &middot; Terhubung dengan AMIAPS</div>
+
+    </div>
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">Home</div>
+    </a>
+    <a href="outlets.html" class="nav-item-btn">
+      <i class="bi bi-shop"></i>
+      <div class="tiny">Outlet</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-receipt"></i>
+      <div class="tiny">Pesanan</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn active">
+      <i class="bi bi-person-fill"></i>
+      <div class="tiny">Profile</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/orders-data.js?v=20260731-2118"></script>
+<script src="js/script.js?v=20260731-2118"></script>
+<script src="js/profile.js?v=20260731-2118"></script>
+</body>
+</html>

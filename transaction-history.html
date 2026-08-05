@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Riwayat Transaksi</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Riwayat Transaksi</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3">
+      <select id="filterTrxOutlet" class="filter-chip filter-select w-100">
+        <option value="all">Semua Outlet</option>
+      </select>
+    </div>
+
+    <!-- ===== Filter tabs ===== -->
+    <div class="tagihan-tabs px-3 pt-2">
+      <div class="tagihan-tab-group">
+        <button type="button" class="tagihan-tab active" data-trx-filter="all">Semua</button>
+        <button type="button" class="tagihan-tab" data-trx-filter="debit">Pembelian</button>
+        <button type="button" class="tagihan-tab" data-trx-filter="credit">Pembayaran</button>
+      </div>
+    </div>
+
+    <div class="px-3 pb-4" id="trxList"></div>
+    <div id="trxEmpty" class="text-center text-muted small py-4 d-none">Tidak ada transaksi pada kategori ini.</div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/transactions-data.js?v=20260731-2118"></script>
+<script src="js/transaction-history.js?v=20260801-real-ready"></script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Kunjungan Outlet</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="#" onclick="history.back(); return false;" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Kunjungan Outlet</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3 pb-4">
+
+      <!-- ===== Check-in form ===== -->
+      <div class="visit-form-card">
+        <h6 class="fw-bold mb-3"><i class="bi bi-geo-alt-fill text-navy"></i> Catat Kunjungan Baru</h6>
+
+        <form id="visitForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label-sm" for="visitOutlet">Outlet</label>
+            <select class="form-control-auth" id="visitOutlet"></select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm">Tujuan Kunjungan</label>
+            <div class="visit-purpose-grid">
+              <label class="visit-purpose-chip">
+                <input type="checkbox" value="Ambil Pesanan"> Ambil Pesanan
+              </label>
+              <label class="visit-purpose-chip">
+                <input type="checkbox" value="Penagihan"> Penagihan
+              </label>
+              <label class="visit-purpose-chip">
+                <input type="checkbox" value="Follow Up"> Follow Up
+              </label>
+              <label class="visit-purpose-chip">
+                <input type="checkbox" value="Perkenalan Produk Baru"> Produk Baru
+              </label>
+            </div>
+            <div class="error-text" id="visitPurposeError">Pilih minimal satu tujuan kunjungan</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="visitNotes">Catatan Kunjungan</label>
+            <textarea class="form-control-auth" id="visitNotes" rows="3" placeholder="Ringkasan hasil kunjungan, permintaan outlet, dsb."></textarea>
+          </div>
+
+          <div class="tiny text-muted mb-3"><i class="bi bi-clock"></i> Waktu tercatat otomatis saat disimpan</div>
+
+          <button type="submit" class="btn btn-navy w-100 py-2 fw-semibold">Simpan Kunjungan</button>
+        </form>
+      </div>
+
+      <!-- ===== History ===== -->
+      <div class="d-flex align-items-center justify-content-between mt-4 mb-2">
+        <h6 class="fw-bold mb-0">Riwayat Kunjungan</h6>
+        <span class="tiny text-muted" id="visitHistoryCount">0 kunjungan</span>
+      </div>
+      <div id="visitHistoryList"></div>
+      <div id="visitHistoryEmpty" class="text-center text-muted small py-4 d-none">Belum ada riwayat kunjungan.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">Home</div>
+    </a>
+    <a href="outlets.html" class="nav-item-btn">
+      <i class="bi bi-shop"></i>
+      <div class="tiny">Outlet</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-receipt"></i>
+      <div class="tiny">Pesanan</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn">
+      <i class="bi bi-person"></i>
+      <div class="tiny">Profile</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/visits-data.js?v=20260731-2118"></script>
+<script src="js/kunjungan.js?v=20260731-2118"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMP SC-C18 BT - IMPORTA</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="top-bar px-2 pt-2 pb-2">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <div class="search-box flex-grow-1 d-flex align-items-center">
+          <i class="bi bi-search text-muted ms-2"></i>
+          <input type="text" class="form-control border-0 shadow-none" placeholder="Cari kursi kerja">
+          <i class="bi bi-camera text-navy me-2"></i>
+        </div>
+        <i class="bi bi-share icon-btn"></i>
+        <a href="cart.html" class="position-relative text-decoration-none">
+          <i class="bi bi-cart3 icon-btn"></i>
+          <span class="badge-dot">0</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- ===== Outlet context banner ===== -->
+    <div class="px-3 pt-2" id="outletContextBanner"></div>
+
+    <!-- ===== Product image ===== -->
+    <div class="detail-image-wrap">
+      <img src="images/remote/photo-1519710164239-da123dc03ef4-w600.jpg" alt="IMP SC-C18 BT">
+    </div>
+    <div class="detail-dots">
+      <span class="active"></span>
+    </div>
+
+    <!-- ===== Product info ===== -->
+    <div class="px-3 pt-3">
+      <div class="d-flex align-items-start justify-content-between">
+        <div>
+          <div class="detail-name">IMP SC-C18 BT</div>
+          <div class="detail-featured">Produk Unggulan</div>
+        </div>
+        <img src="images/importa-group.png" alt="Importa" class="detail-brand-logo">
+      </div>
+
+      <div class="detail-spec mt-3">
+        <div class="detail-spec-row">
+          <span class="detail-spec-label">SKU</span>
+          <span class="detail-spec-value">: 21320000490021</span>
+        </div>
+        <div class="detail-spec-row">
+          <span class="detail-spec-label">Kategori</span>
+          <span class="detail-spec-value">: Ruang Kerja</span>
+        </div>
+        <div class="detail-spec-row">
+          <span class="detail-spec-label">Sub Kategori</span>
+          <span class="detail-spec-value">: Lemari Kantor</span>
+        </div>
+      </div>
+    </div>
+
+    <hr class="detail-divider">
+
+    <!-- ===== Description ===== -->
+    <div class="px-3 pb-4">
+      <h6 class="fw-bold mb-2">Deskripsi Produk</h6>
+      <p class="detail-desc-intro">Lemari Arsip</p>
+      <ul class="detail-desc-list">
+        <li>4 rak</li>
+        <li>2 pintu plat</li>
+        <li>Ketebalan 0.7mm setelah coating</li>
+        <li>Material : Full Metal</li>
+        <li>Warna : Grey-Beige</li>
+        <li>
+          Dimensi :
+          <ul class="detail-desc-sublist">
+            <li>Panjang 90 cm</li>
+            <li>Lebar 40 cm</li>
+            <li>Tinggi 185 cm</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Action bar ===== -->
+  <div class="detail-action-bar">
+    <button type="button" class="btn-detail-outline" id="shareProductBtn"><i class="bi bi-share"></i> Bagikan</button>
+    <button type="button" class="btn-detail-cart" aria-label="Tambah ke pesanan" id="addToCartBtn">
+      <i class="bi bi-plus-lg"></i>
+      <i class="bi bi-cart3"></i>
+    </button>
+  </div>
+
+  <!-- ===== Add-to-cart bottom sheet ===== -->
+  <div class="cart-toast-overlay" id="cartToastOverlay"></div>
+  <div class="cart-toast-sheet" id="cartToastSheet">
+    <div class="cart-toast-handle" id="cartToastHandle">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="cart-toast-accent">
+      <h6 class="cart-toast-title">Berhasil Ditambahkan ke Pesanan</h6>
+      <div class="cart-toast-card">
+        <div class="cart-toast-product">IMP SC-C18 BT – Lemari Arsip Grey-Beige</div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-navy w-100 py-2 fw-semibold cart-toast-btn" id="cartToastViewBtn">Lihat Pesanan Saya</button>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+<script src="js/outlets-data.js?v=20260731-2118"></script>
+<script src="js/outlet-context.js?v=20260731-2118"></script>
+<script src="js/cart.js?v=20260731-2118"></script>
+<script src="js/product-detail.js?v=20260801-catalog-sync"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Pengaturan Akun</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Pengaturan Akun</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-2 pt-3 pb-4">
+
+      <div class="menu-group-title">Akun</div>
+      <div class="menu-card">
+        <a href="#" class="menu-item">
+          <i class="bi bi-person menu-icon"></i>
+          <span class="menu-label">Ubah Nama &amp; Foto Profil</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="bi bi-envelope menu-icon"></i>
+          <span class="menu-label">Ubah Email</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="bi bi-telephone menu-icon"></i>
+          <span class="menu-label">Ubah No. Handphone</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="#" class="menu-item">
+          <i class="bi bi-lock menu-icon"></i>
+          <span class="menu-label">Ubah Password</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="menu-group-title">Notifikasi</div>
+      <div class="settings-toggle-card">
+        <div class="settings-toggle-row">
+          <span>Notifikasi Promo</span>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <span>Notifikasi Transaksi</span>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked>
+          </div>
+        </div>
+        <div class="settings-toggle-row">
+          <span>Reminder Kunjungan Outlet</span>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" checked>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-group-title">Lainnya</div>
+      <div class="menu-card">
+        <a href="#" class="menu-item">
+          <i class="bi bi-translate menu-icon"></i>
+          <span class="menu-label">Bahasa</span>
+          <span class="tiny text-muted me-1">Indonesia</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <div class="tiny text-muted text-center mt-3">Akun sales dikelola oleh admin AMIAPS. Hubungi admin untuk menonaktifkan akun.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+</body>
+</html>

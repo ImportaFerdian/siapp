@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA Sales - Tentang Kami</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Tentang IMPORTA</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-4 pb-4 text-center">
+      <img src="images/importa-group.png" alt="Importa Group" class="about-logo">
+      <div class="tiny text-muted mt-2">Versi Aplikasi 1.0.0 (Prototype)</div>
+    </div>
+
+    <div class="px-3 pb-4">
+      <p class="about-desc">
+        IMPORTA adalah peritel furnitur dan perlengkapan rumah tangga terkemuka di Indonesia, menghadirkan produk berkualitas untuk ruang kerja, ruang tidur, ruang tamu, ruang makan, hingga kebutuhan komersial.
+      </p>
+      <p class="about-desc">
+        <strong>SIAPP</strong> adalah aplikasi internal untuk tim sales IMPORTA — mengelola outlet binaan, pesanan, kunjungan, dan tagihan dari satu tempat. SIAPP terhubung dengan sistem <strong>AMIAPS</strong> untuk sinkronisasi data outlet dan pesanan.
+      </p>
+
+      <h6 class="fw-bold mt-4 mb-2">Visi</h6>
+      <p class="about-desc">Menjadi peritel furnitur nomor satu di Indonesia yang menghadirkan solusi lengkap untuk setiap ruang.</p>
+
+      <h6 class="fw-bold mt-3 mb-2">Misi</h6>
+      <ul class="about-list">
+        <li>Menghadirkan produk berkualitas dengan harga terjangkau.</li>
+        <li>Memberikan layanan pelanggan terbaik di setiap titik interaksi.</li>
+        <li>Mendukung produsen dan pengrajin furnitur lokal Indonesia.</li>
+        <li>Terus berinovasi mengikuti kebutuhan gaya hidup pelanggan.</li>
+      </ul>
+
+      <h6 class="fw-bold mt-4 mb-2">Ikuti Kami</h6>
+      <div class="about-social-row">
+        <a href="#" class="about-social-btn"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="about-social-btn"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="about-social-btn"><i class="bi bi-youtube"></i></a>
+        <a href="#" class="about-social-btn"><i class="bi bi-tiktok"></i></a>
+      </div>
+
+      <div class="about-copyright">&copy; 2026 PT Importa Multi Sejahtera. Seluruh hak cipta dilindungi.</div>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260731-2118"></script>
+</body>
+</html>
